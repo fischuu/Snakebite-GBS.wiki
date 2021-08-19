@@ -41,3 +41,8 @@ Once we have configured the pipeline we can start a dry-run and see if 'in theor
 If everything works well the final output of this gives you an overview of rules that will be executed, how they are named and how many rules in total you need to run.
 
 As the pipeline runs for quite some time (depening on the size of your dataset, though), it is advisable to run the snakemake process in a screen session. For that, type first `screen` to start a new screen session, and then start the pipeline with `bash runGBSPipeline-trainingRun.sh` (meaning, without the dry-run option...). Just check if things are starting properly and then you can disconnect from your screen session by `CTRL+a` followed by `d`. TO reattach a detached screen session, first get the session id by running `screen -ls`, get the id and then run `session -r 12431`, with `12431` being here an example ID, adjust that to the correct one.
+
+You can monitor the process of the pipeline then with the standard slurm commands (e.g. `squeue -u <USERNAME>`) and also from the feedback of the snakemake process.
+
+# Troubleshooting
+A common problem is that the pipeline has not finished according to the snakemake process.
