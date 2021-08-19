@@ -18,3 +18,13 @@ If you have access to the sampleSheet of the dataset, the barcodesID.txt can be 
  awk 'BEGIN {FS=","; OFS="\t"} {print $8"+"$6, $1 ,"NO"}' > /projectFolder/barcodesID.txt`
 
 It is important to note that the sample name given in barcodesID.txt is also used for concatenating the lanes from the rawsamples, please keep that in mind when you assign sample names, that these need to be "good" subset names.
+
+The `sampleInfo.txt` contains the metainformation from the samples and is mainly used to run the downdstream analysis of the vcf calling (e.g. colouring the PCA plots in the final report). The format is that each row contains a sample, the first column contains the column name (as in `barcodesID.txt` and then a arbitrary number of columns indicating various groups (e.g. family number, health status, sex, ...). Columns need to be tab-separated and a header line needs to be present assigning variable names. The first column is expected to be called `samples`.
+
+With that we have the required files created and we can adjust the snakemake command to our project. In the example file, we have the lines 
+
+`module load bioconda/3
+source activate Snakemake`
+
+which is based on our local server infrastrucure. I have installed snakemake in an own snakemake environment called Snakemake. Hence, these two lines only take care that Snakemake is available, if it is .e.g install just in your `bin` folder and is on the PATH, that would be an alternative that makes these two lines obsolete.
+
