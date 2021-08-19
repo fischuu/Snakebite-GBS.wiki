@@ -10,3 +10,9 @@ After opening the file (e.g. `vim runGBSPipeline-trainingRun.sh`) we see that we
 
 `find /projectFolder/FASTQ/RAW/ -name '*R1_001.fastq.gz' | xargs -n1 basename | sed 's/_R1_001.fastq.gz//g' >  /projectFolder/rawsamples`
 
+The pipeline only process files that are mentioned in this file, so please make sure that this file is correct (i.e. correct number of lines, `wc -l rawsamples` and `vim rawsamples` for a manual check of the content). The next file that is needed is the `barcodesID.txt` file. The format is that three tab-separated columns are expected with one sample per row (important: use here the sample name that is used after merging the lanes!). The first column is the index cobination used for sequencing and the third column indicates if a certain sample should be used to build the mock reference (here, please use capital `YES` and `NO` to indicate this). A command to create the folder could be e.g.
+
+If you have access to the sampleSheet of the dataset, the barcodesID.txt can be easily created by running e.g.
+
+`grep -i "Identifier" /path/to/SampleSheet.csv | \
+ awk 'BEGIN {FS=","; OFS="\t"} {print $8"+"$6, $1 ,"NO"}' > /projectFolder/barcodesID.txt`
