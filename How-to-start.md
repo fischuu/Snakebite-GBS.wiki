@@ -14,8 +14,7 @@ The pipeline only process files that are mentioned in this file, so please make 
 
 If you have access to the sampleSheet of the dataset, the barcodesID.txt can be easily created by running e.g.
 
-`grep -i "Identifier" /path/to/SampleSheet.csv | \
- awk 'BEGIN {FS=","; OFS="\t"} {print $8"+"$6, $1 ,"NO"}' > /projectFolder/barcodesID.txt`
+`grep -i "Identifier" /path/to/SampleSheet.csv | awk 'BEGIN {FS=","; OFS="\t"} {print $8"+"$6, $1 ,"NO"}' > /projectFolder/barcodesID.txt`
 
 It is important to note that the sample name given in barcodesID.txt is also used for concatenating the lanes from the rawsamples, please keep that in mind when you assign sample names, that these need to be "good" subset names.
 
