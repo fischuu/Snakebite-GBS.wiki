@@ -52,3 +52,35 @@ You can find an example of a sample sheet in the pipeline folder (`samplesheet.t
 |useForMock|(YES/NO), shall that sample be used to create the mock reference|
 
 Please notice, the column `useForMock` works such, that it operates on the sample_name level. That means, as soon as one sample is indicated to be used for the mock reference, **all** rawsample files of it are used, despite the labels in that column!
+
+Some hints how to populate the samplesheet easily. We assume that your files are named consistently (meaning, file names are such that different levels can be split easily.) If your files are not labeled nicely, this would be a good timepoint to do some manual (or automatic) filename curation.
+
+First, we create the column content for the rawsample like this
+
+```
+ls FASTQ/RAW/ | cut -d'_' -f1-5 | uniq > rawsample
+```
+
+Notice, as we have paired-end data without the `uniq` command we would have too many rows here. We make use of the feature of `uniq` that it removes similar consecutive names!
+
+Then, we proceed with the other columns in a similar way (here, we operate then on the `rawsample`-file, to ensure the correct number of rows.
+
+``` 
+# Create the column files
+  ls FASTQ/RAW/ | cut -d'_' -f1-5 | uniq > rawsample
+  cut -d'_' -f1-2 rawsample > sample_name
+  cut -d'_' -f5 rawsample > lane
+# Paste the proper file endings to the rawsamples
+  sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
+  sed -e 's/$/_R2_001.fastq.gz/' rawsample > read2
+# Combine the files
+  paste -d'\t' rawsample sample_name lane read1 read2 > samplesheet.tmp
+# Add another column with 'NO's
+  awk 'BEGIN {FS=","; OFS="\t"} {print $0,"NO"}' samplesheet.tmp > samplesheet.tsv
+# Add the header line
+  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\useForMock\n/' samplesheet.tsv
+# Remove the temporary files
+  rm rawsample sample_name lane read1 read2 samplesheet.tmp
+```
+
+Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
