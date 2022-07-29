@@ -84,3 +84,20 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 ```
 
 Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
+
+# Start the pipeline
+With all above parts completed, you are ready to fire the pipeline. Either, you can run it in one go by using the default target `rule all` like this:
+
+```
+bash runGBSPipeline.sh
+```
+
+(Maybe you want to first try a dry-run, by adding the option `-np` to the call like this: `bash runGBSPipeline.sh -np`
+
+However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules
+
+## Preparations and Indexing
+1. Create Genome Index for reference genome (STAR) (if provided)
+2. Create Genome Index for reference genome (BWA) (if provided)
+3. Concatenate multi-lane fastq files (BASH).
+4. Index the existing mock reference Genome (BWA). (if provided)
