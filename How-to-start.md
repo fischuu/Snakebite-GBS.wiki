@@ -114,7 +114,17 @@ You can run it like this:
 ```
  bash runGBSPipeline.sh QC
 ```
-
 1. FastQC and MultiQC of raw, lane-wise data
 2. FastQC and MultiQC of concatenated data
 3. FastQC and MultiQC of trimmed data
+
+## Data preprocessing
+
+You can run it like this:
+```
+ bash runGBSPipeline.sh preprocessing
+```
+
+1. Trim adapters / enzymes (CUTADAPT)
+2. Trim based on quality (into folder FASTQ/CUTADAPT)
+3. Substitute low quality reads with N. (into folder FASTQ/SUBSTITUTED)
