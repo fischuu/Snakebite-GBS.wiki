@@ -78,7 +78,7 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 # Add another column with 'NO's
   awk 'BEGIN {FS=","; OFS="\t"} {print $0,"NO"}' samplesheet.tmp > samplesheet.tsv
 # Add the header line
-  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\useForMock\n/' samplesheet.tsv
+  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\tuseForMock\n/' samplesheet.tsv
 # Remove the temporary files
   rm rawsample sample_name lane read1 read2 samplesheet.tmp
 ```
