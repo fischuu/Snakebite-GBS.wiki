@@ -97,7 +97,24 @@ bash runGBSPipeline.sh
 However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules
 
 ## Preparations and Indexing
+
+```
+bash runGBSPipeline.sh preparations
+```
+
 1. Create Genome Index for reference genome (STAR) (if provided)
 2. Create Genome Index for reference genome (BWA) (if provided)
 3. Concatenate multi-lane fastq files (BASH).
 4. Index the existing mock reference Genome (BWA). (if provided)
+
+
+## Quality checks
+
+You can run it like this:
+```
+ bash runGBSPipeline.sh QC
+```
+
+1. FastQC and MultiQC of raw, lane-wise data
+2. FastQC and MultiQC of concatenated data
+3. FastQC and MultiQC of trimmed data
