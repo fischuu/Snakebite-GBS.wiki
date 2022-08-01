@@ -126,7 +126,17 @@ You can run it like this:
 ```
  bash runGBSPipeline.sh QC
 ```
-1. FastQC and MultiQC of raw, lane-wise data
+1. rule fastqc_quality_control_raw_data: FastQC raw, lane-wise data
+2. rule multiqc_quality_control_raw_data: MultiQC for raw, lane-wise data
+3. rule qualDist_raw_data: Determine the quality score distribution for the raw, lane-wise data
+4. rule fastqc_quality_control_concateated_data: FastQC lane-concatenated data
+5. rule multiqc_quality_control_concateated_data: MultiQC for lane-concatenated data
+6. rule qualDist_concateated_data: Determine the quality score distribution for the lane-concatenated data
+7. rule fastqc_quality_control_trimmed_data: FastQC adapter and quality trimmed data
+8. rule multiqc_quality_control_trimmed_data: MultiQC for adapter and quality trimmed data
+9- rule qualDist_trimmed_data: Determine the quality score distribution for adapter and quality trimmed data
+
+
 2. FastQC and MultiQC of concatenated data
 3. FastQC and MultiQC of trimmed data
 
