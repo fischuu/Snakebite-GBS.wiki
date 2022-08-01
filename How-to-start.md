@@ -102,11 +102,22 @@ However, you can also run the various modules one-by-one by using the correspond
 bash runGBSPipeline.sh preparations
 ```
 
-1. Create Genome Index for reference genome (STAR) (if provided)
-2. Create Genome Index for reference genome (BWA) (if provided)
-3. Concatenate multi-lane fastq files (BASH).
-4. Index the existing mock reference Genome (BWA). (if provided)
-5. Create the required file barcodesID.txt (required for compatibility with GBS-SNP-CROP)
+1. _rule star_create_index_: Create Genome Index for reference genome (STAR) (if provided)
+2. _rule bwa_create_index_ Create Genome Index for reference genome (BWA) (if provided)
+3. _rule Concatenate_lanes_: Concatenate multi-lane fastq files (BASH).
+4. _rule R_createBarcodesID_file_: Create the required file barcodesID.txt (required for compatibility with GBS-SNP-CROP)
+
+---
+In addition to the rules above, the module contains the following rules, that provide dependencies for other rules from other modules
+
+1. _rule IndexMockReferenceBWA_: Create the index for the mock reference (BWA)
+2. _rule IndexMockReferenceSamtools_: Create the fasta index for the mock reference
+3. _rule IndexClustersBWA_: Create the index for the cluster-level mock reference
+4. _rule IndexClustersSamtools_: Create the fasta index for the cluster-level mock reference
+5. _rule IndexFinalMockBWA_: Create the BWA index for the refined mock reference (BWA)
+6. _rule IndexFinalMockSamtools_: Create the fasta index for the refined mock reference
+7. _rule bwa_create_index_existingMock_: Create the BWA index for a mock reference that is already provided (e.g. in addition to a reference genome)
+
 
 
 ## Quality checks
