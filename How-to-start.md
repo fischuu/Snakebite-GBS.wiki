@@ -147,9 +147,9 @@ You can run it like this:
  bash runGBSPipeline.sh preprocessing
 ```
 
-1. Trim adapters / enzymes (CUTADAPT)
-2. Trim based on quality (into folder FASTQ/CUTADAPT)
-3. Substitute low quality reads with N. (into folder FASTQ/SUBSTITUTED)
+1. rule cutadapt_trim_reads: Trim adapters / enzymes (CUTADAPT)
+2. rule TrimBasedOnQuality:: Trim based on quality (into folder FASTQ/CUTADAPT)
+3. rule SubstituteLowQualityBases: Substitute low quality reads with N. (into folder FASTQ/SUBSTITUTED)
 
 ## Mock reference
 This step you can execute by typing
