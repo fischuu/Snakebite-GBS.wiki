@@ -106,6 +106,7 @@ bash runGBSPipeline.sh preparations
 2. Create Genome Index for reference genome (BWA) (if provided)
 3. Concatenate multi-lane fastq files (BASH).
 4. Index the existing mock reference Genome (BWA). (if provided)
+5. Create the required file barcodesID.txt (required for compatibility with GBS-SNP-CROP)
 
 
 ## Quality checks
@@ -128,3 +129,10 @@ You can run it like this:
 1. Trim adapters / enzymes (CUTADAPT)
 2. Trim based on quality (into folder FASTQ/CUTADAPT)
 3. Substitute low quality reads with N. (into folder FASTQ/SUBSTITUTED)
+
+## Mock reference
+This step you can execute by typing
+
+```
+bash runGBSPipeline.sh mockreference
+```
