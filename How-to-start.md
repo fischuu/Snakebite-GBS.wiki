@@ -157,3 +157,15 @@ This step you can execute by typing
 ```
 bash runGBSPipeline.sh mockreference
 ```
+
+It contains the following rules
+1. rule CreateClusterAndMockReference: Cluster based and mock reference are created
+2. rule MockVsRef_alignment: Mock reference is aligned against the reference genome
+3. rule MockVsRef_samtools_SamToSortedBam: Alignment from (2) is indexed and sorted
+4. rule MockVsRef_AlignmentStats: Alignment statistics from (2) are extracted
+5. rule MockVsRef_SortedBamToMpileup: A pileup is done for the alignment of the mock vs the reference genome
+6. rule refine_mock_reference: Refine the mock reference (R).
+7. rule FinalMockVsRef_alignment: THe refined mock reference is aligned against the reference genome
+8. rule FinalMockVsRef_samtools_SamToSortedBam: Alignment from (7) is indexed and sorted
+9. rule FinalMockVsRef_AlignmentStats: Alignment statistics from (7) are calculated
+10.  
