@@ -85,6 +85,12 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 
 Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
 
+
+# The file sampleinfo.tsv
+Currently, the file `sampleinfo.tsv` is obligatory, but we are working on it to make it optional. The file is a tab-delimited file that contains on the sample name metainformation that will be used in the final report, e.g. to colour groups in PCA plots.
+
+(Actually, currently the file is ignored and cannot be used, at somepoint it will be activated again - so NO NEED to create it at this point).
+
 # Start the pipeline
 With all above parts completed, you are ready to fire the pipeline. Either, you can run it in one go by using the default target `rule all` like this:
 
