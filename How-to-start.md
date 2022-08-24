@@ -61,15 +61,17 @@ First, we create the column content for the rawsample like this
 ls FASTQ/RAW/ | cut -d'_' -f1-5 | uniq > rawsample
 ```
 
+Alternative, if there are different styles how file names are created, it might be better to use a 'double' delimiter, e.g. at `_S` for the sample name and `_R` for the rawfile name. In that case use `awk` like this `ls FASTQ/RAW | awk -F'_R' '{ print $1 }'`
+
 Notice, as we have paired-end data without the `uniq` command we would have too many rows here. We make use of the feature of `uniq` that it removes similar consecutive names!
 
 Then, we proceed with the other columns in a similar way (here, we operate then on the `rawsample`-file, to ensure the correct number of rows.
 
 ``` 
 # Create the column files
-  ls FASTQ/RAW/ | cut -d'_' -f1-5 | uniq > rawsample
-  cut -d'_' -f1-2 rawsample > sample_name
-  cut -d'_' -f5 rawsample > lane
+  ls FASTQ/RAW | awk -F'_R' '{ print $1 }'| sort | uniq > rawsample
+  awk -F'_S' '{ print $1 }' rawsample > sample_name
+  awk -F'_L' '{ print "L"$2 }' rawsample > lane
 # Paste the proper file endings to the rawsamples
   sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
   sed -e 's/$/_R2_001.fastq.gz/' rawsample > read2
