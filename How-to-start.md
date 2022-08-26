@@ -244,3 +244,15 @@ Here, the ruleset is as follows
 2. Ref_getVariantFlanking
 3. AlignMockFlankingToReference
 4. MockFlankingToReference_SamToSortedBam
+
+## Reporting
+
+The final report cna be created using the command. That is equivalent to running the whole pipeline.
+
+```
+bash runGBSPipeline.sh  finalreport
+```
+
+The corresponding rule
+
+1.  R_finalReport
