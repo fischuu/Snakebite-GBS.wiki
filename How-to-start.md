@@ -229,3 +229,18 @@ It will use the following rules
 16. aggregate_MasterMatrix_finalMock
 17. FilterVariants_finalMock
 18. CreateVCF_finalMock
+
+## Post processing
+
+The post processing rules can be started like this
+
+```
+bash runGBSPipeline.sh  postprocessing
+```
+
+Here, the ruleset is as follows
+
+1. MockRef_getVariantFlanking
+2. Ref_getVariantFlanking
+3. AlignMockFlankingToReference
+4. MockFlankingToReference_SamToSortedBam
