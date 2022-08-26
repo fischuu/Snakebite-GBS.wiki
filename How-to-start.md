@@ -177,3 +177,27 @@ It contains the following rules
 8. rule FinalMockVsRef_samtools_SamToSortedBam: Alignment from (7) is indexed and sorted
 9. rule FinalMockVsRef_AlignmentStats: Alignment statistics from (7) are calculated
 10.  
+
+## Read alignments
+
+```
+bash runGBSPipeline.sh readalignment
+```
+
+It contains the following rules:
+
+1. RefGenome_AlignReads
+2. RefGenome_SamToSortedBam
+3. RefGenome_SortedBamToMpileup
+4. RefGenome_AlignmentStats
+5. MockRef_AlignReads
+6. MockRefClusters_AlignReads
+7. MockRef_SamToSortedBam
+8. MockRefClusters_SamToSortedBam
+9. MockRef_SortedBamToMpileup
+10. MockRef_AlignmentStats
+11. MockRefClusters_AlignmentStats
+12. FinalMockRef_AlignReads
+13. FinalMockRef_SamToSortedBam
+14. FinalMockRef_SortedBamToMpileup
+15. finalMockRef_AlignmentStats
