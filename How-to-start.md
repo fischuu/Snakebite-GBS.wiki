@@ -201,3 +201,31 @@ It contains the following rules:
 13. FinalMockRef_SamToSortedBam
 14. FinalMockRef_SortedBamToMpileup
 15. finalMockRef_AlignmentStats
+
+## Call variants
+
+The call variants module cna be called like this
+
+```
+bash runGBSPipeline.sh callvariants
+```
+
+It will use the following rules
+1. ParseMpileup_createCountFiles
+2. ParseMpileup_createCountFiles_reference
+3. create_verticalRef
+4. create_verticalRef_reference
+5. create_MasterMatrix_parallel
+6. create_MasterMatrix_parallel_reference
+7. aggregate_MasterMatrix
+8. aggregate_MasterMatrix_reference
+9. FilterVariants
+10. FilterVariants_reference
+11. CreateVCF
+12. CreateVCF_reference
+13. ParseMpileup_createCountFiles_finalMock
+14.  create_verticalRef_finalMock
+15.  create_MasterMatrix_parallel_finalMock
+16. aggregate_MasterMatrix_finalMock
+17. FilterVariants_finalMock
+18. CreateVCF_finalMock
