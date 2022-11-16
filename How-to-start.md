@@ -87,6 +87,10 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 
 Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
 
+# The server config
+Next, you would need to adjsut the server settings file with respect to your own server environment. The start script contains a way, how information from it can be access and used.
+
+Please remember to create required folders that are currently not created automatically, these are **working-dir** in the server-config and also the **tmp** folder from the pipeline configuration file.
 
 # The file sampleinfo.tsv
 Currently, the file `sampleinfo.tsv` is obligatory, but we are working on it to make it optional. The file is a tab-delimited file that contains on the sample name metainformation that will be used in the final report, e.g. to colour groups in PCA plots.
