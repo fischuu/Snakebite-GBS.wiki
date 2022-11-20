@@ -1,0 +1,1 @@
+Here, we have a full working example to run the GBS pipeline on a slurm server.
