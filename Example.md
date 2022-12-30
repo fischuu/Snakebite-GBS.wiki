@@ -43,3 +43,15 @@ cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_config.yaml .
 cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_server-config.yaml .
 cp ~/Snakemake/Pipeline-GBS/run_Pipeline-GBS.sh .
 ```
+
+### run_Pipeline-GBS.sh
+The relevant parts of this script are the few top lines here
+```
+pipelineFolder="~/Snakemake/Pipeline-GBS"
+projectFolder="/scratch/project_2001746/GBS_Example"
+
+module load snakemake
+
+export APPTAINER_TMPDIR="/scratch/project_2001746/tmp"
+export APPTAINER_CACHEDIR="/scratch/project_2001746/tmp"
+```
