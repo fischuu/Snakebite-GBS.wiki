@@ -61,3 +61,7 @@ The first two variables `pipelineFolder` and `projectFolder` are the two folders
 The line `module load snakemake` ensures that snakemake is available and we have installed it via the module system on our server. Alternatively, you can also install it directly to your system or into a conda environment, please visit the Snakemake manual for further instructions on this
 
 https://snakemake.readthedocs.io/en/stable/getting_started/installation.html
+
+Further, the pipeline downloads during runtime automatically docker containers that contain all the required tools. Our server runs apptainer and has only very small `/tmp` folders, hence the conversion from docker to apptainer sometimes fails because running of of disc space. Hence, we need to define system variables for Apptainer. You might need those in case you have also small `/tmp` folders, or need to adjust it e.g. to `SINGULARITY_TMPDIR` and `SINGULARITY_CACHEDIR` in case you run Singularity. Here, you need to test a little, most likely you can even remove those two lines.
+
+With that, the starting script is ready to go.
