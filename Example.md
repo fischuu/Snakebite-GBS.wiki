@@ -34,3 +34,12 @@ The corresponding reference genome for the samples is also available online and 
 <t.b.a>
 ```
 (I need to clarify the license for those testing data first, before I can add it here)
+
+## Configuring the pipeline run
+The pipeline is shipped with a set of preconfigured configuration files, which can be copied into the Example folder and which can then be adjusted for the local situation
+
+```
+cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_config.yaml .
+cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_server-config.yaml .
+cp ~/Snakemake/Pipeline-GBS/run_Pipeline-GBS.sh .
+```
