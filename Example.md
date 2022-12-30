@@ -45,6 +45,7 @@ cp ~/Snakemake/Pipeline-GBS/run_Pipeline-GBS.sh .
 ```
 
 ### run_Pipeline-GBS.sh
+This script is the coordinator of the pipeline and needs to executed to start the pipeline.
 The relevant parts of this script are the few top lines here
 ```
 pipelineFolder="~/Snakemake/Pipeline-GBS"
@@ -55,3 +56,8 @@ module load snakemake
 export APPTAINER_TMPDIR="/scratch/project_2001746/tmp"
 export APPTAINER_CACHEDIR="/scratch/project_2001746/tmp"
 ```
+The first two variables `pipelineFolder` and `projectFolder` are the two folders that we created already above here in that example. The remaining ones, however, are specific for my server and you might need to adjust it to your local environment.
+
+The line `module load snakemake` ensures that snakemake is available and we have installed it via the module system on our server. Alternatively, you can also install it directly to your system or into a conda environment, please visit the Snakemake manual for further instructions on this
+
+https://snakemake.readthedocs.io/en/stable/getting_started/installation.html
