@@ -11,17 +11,25 @@ git clone --branch dev https://github.com/fischuu/Pipeline-GBS.git
 Then, we need to setup the project folder, you might need to adjust the path to your local server infrastructure
 
 ```
-mkdir -p /scratch/project_2001746/GBS_Example
+PROJFOLDER="/scratch/project_2001746/GBS_Example"
+mkdir -p $PROJFOLDER
 ```
 
 ## Download the testing data
+Within the project folder, we then need to prepare the structure. Naturally, there are different ways to do that, I prefer the convention the write folders all capitalised and files with small letters. Hence, we create first a skeleton for the files to come, first the raw fastq files and secondly the Reference genome. Of course, the reference genome is optional.
+
+```
+cd $PROJFOLDER
+mkdir -p FASTQ/RAW
+mkdir REFERENCES
+```
+
 To download a small test dataset with ten samples, just run
 ```
 <t.b.a.>
 ```
 
 The corresponding reference genome for the samples is also available online and be downloaded like this
-
 ```
 <t.b.a>
 ```
