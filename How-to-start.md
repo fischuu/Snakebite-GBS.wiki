@@ -249,6 +249,14 @@ Here, the ruleset is as follows
 3. AlignMockFlankingToReference
 4. MockFlankingToReference_SamToSortedBam
 
+## In-silico
+
+Here, we run the in-silico simulation of the enzyme digestion on a given reference genome. Run
+
+```
+bash runGBSPipeline.sh  insilico
+```
+
 ## Reporting
 
 The final report cna be created using the command. That is equivalent to running the whole pipeline.
