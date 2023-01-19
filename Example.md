@@ -4,10 +4,19 @@ Here, we have a full working example to install and run the GBS pipeline on a sl
 I personally prefer to have my pipelines separated from the project data and hence, I prefer to clone the pipeline into a subfolder in my home directory. Further, I clone here the dev branch, as (of today, 2022.12.30) it contains some big improvements over the last stable release version 0.16.1. If you go through this example later, you probably can use the latest stable main release
 
 ```
-mkdir ~/Snakemake
-cd ~/Snakemake
-git clone --branch dev https://github.com/fischuu/Pipeline-GBS.git
+mkdir ~/git
+cd ~/git
+git clone --branch dev https://github.com/fischuu/Snakebite-GBS.git
 ```
+
+If you plan to clone the latest stable release version, please run instead
+
+```
+mkdir ~/git
+cd ~/git
+git clone https://github.com/fischuu/Snakebite-GBS.git
+```
+
 Then, we need to setup the project folder, you might need to adjust the path to your local server infrastructure
 
 ```
@@ -39,16 +48,16 @@ The corresponding reference genome for the samples is also available online and 
 The pipeline is shipped with a set of preconfigured configuration files, which can be copied into the Example folder and which can then be adjusted for the local situation
 
 ```
-cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_config.yaml .
-cp ~/Snakemake/Pipeline-GBS/Pipeline-GBS_server-config.yaml .
-cp ~/Snakemake/Pipeline-GBS/run_Pipeline-GBS.sh .
+cp ~/Snakemake/Snakebite-GBS/Snakebite-GBS_config.yaml .
+cp ~/Snakemake/Snakebite-GBS/Snakebite-GBS_server-config.yaml .
+cp ~/Snakemake/Snakebite-GBS/run_Snakebite-GBS.sh .
 ```
 
-### run_Pipeline-GBS.sh
+### run_Snakebite-GBS.sh
 This script is the coordinator of the pipeline and needs to executed to start the pipeline.
 The relevant parts of this script are the few top lines here
 ```
-pipelineFolder="~/Snakemake/Pipeline-GBS"
+pipelineFolder="~/git/Snakebite-GBS"
 projectFolder="/scratch/project_2001746/GBS_Example"
 
 module load snakemake
