@@ -1,1 +1,1 @@
-Welcome to the Pipeline-GBS wiki!
+Welcome to the Snakebite-GBS wiki!
