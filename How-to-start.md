@@ -11,7 +11,7 @@ This here is the recommended way to run the pipeline, certainly there are differ
 1. Clone the pipeline locally
 ```
 cd ~/git
-git clone git@github.com:fischuu/Pipeline-GBS.git
+git clone git@github.com:fischuu/Snakebite-GBS.git
 ```
 
 2. Create a project folder (where the raw data is located and to where the results will be written)
@@ -20,7 +20,7 @@ mkdir -p /projects/New_GBS_Project
 ```
 3. Copy the file runGBSPipeline-example.sh into the project folder
 ```
-cp ~/git/Pipeline-GBS/runGBSPipeline.sh  /projects/New_GBS_Project/runGBSPipeline.sh
+cp ~/git/Pipeline-GBS/run_Snakebite-GBS.sh  /projects/New_GBS_Project/runSnakebite-GBS.sh
 ```
 
 4. Edit the start-stript and adjust the paths and files
@@ -30,7 +30,7 @@ cp ~/git/Pipeline-GBS/runGBSPipeline.sh  /projects/New_GBS_Project/runGBSPipelin
 
 5. Copy the Configuration file to the project folder and edit it
 ```
-cp ~/git/Pipeline-GBS/GBS-pipeline_config.yaml /projects/New_GBS_Project/
+cp ~/git/Snakebite-GBS/Snakebite-GBS_config.yaml /projects/New_GBS_Project/
 ```
     * Adjust the paths
     * If you have a reference genome available, put the path to it (maybe even copy it into the project folder
@@ -101,17 +101,17 @@ Currently, the file `sampleinfo.tsv` is obligatory, but we are working on it to 
 With all above parts completed, you are ready to fire the pipeline. Either, you can run it in one go by using the default target `rule all` like this:
 
 ```
-bash runGBSPipeline.sh
+bash run_Snakebite-GBS.sh
 ```
 
-(Maybe you want to first try a dry-run, by adding the option `-np` to the call like this: `bash runGBSPipeline.sh -np`
+(Maybe you want to first try a dry-run, by adding the option `-np` to the call like this: `bash run_Snakebite-GBS.sh -np`
 
 However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules
 
 ## Preparations and Indexing
 
 ```
-bash runGBSPipeline.sh preparations
+bash run_Snakebite-GBS.sh preparations
 ```
 
 1. _rule star_create_index_: Create Genome Index for reference genome (STAR) (if provided)
@@ -136,7 +136,7 @@ In addition to the rules above, the module contains the following rules, that pr
 
 You can run it like this:
 ```
- bash runGBSPipeline.sh QC
+ bash run_Snakebite-GBS.sh QC
 ```
 1. rule fastqc_quality_control_raw_data: FastQC raw, lane-wise data
 2. rule multiqc_quality_control_raw_data: MultiQC for raw, lane-wise data
@@ -155,8 +155,9 @@ You can run it like this:
 ## Data preprocessing
 
 You can run it like this:
+
 ```
- bash runGBSPipeline.sh preprocessing
+ bash run_Snakebite-GBS.sh preprocessing
 ```
 
 1. rule cutadapt_trim_reads: Trim adapters / enzymes (CUTADAPT)
@@ -167,7 +168,7 @@ You can run it like this:
 This step you can execute by typing
 
 ```
-bash runGBSPipeline.sh mockreference
+bash run_Snakebite-GBS.sh mockreference
 ```
 
 It contains the following rules
@@ -185,7 +186,7 @@ It contains the following rules
 ## Read alignments
 
 ```
-bash runGBSPipeline.sh readalignment
+bash run_Snakebite-GBS.sh readalignment
 ```
 
 It contains the following rules:
@@ -211,7 +212,7 @@ It contains the following rules:
 The call variants module cna be called like this
 
 ```
-bash runGBSPipeline.sh callvariants
+bash run_Snakebite-GBS.sh callvariants
 ```
 
 It will use the following rules
@@ -239,7 +240,7 @@ It will use the following rules
 The post processing rules can be started like this
 
 ```
-bash runGBSPipeline.sh  postprocessing
+bash run_Snakebite-GBS.sh  postprocessing
 ```
 
 Here, the ruleset is as follows
@@ -254,7 +255,7 @@ Here, the ruleset is as follows
 Here, we run the in-silico simulation of the enzyme digestion on a given reference genome. Run
 
 ```
-bash runGBSPipeline.sh  insilico
+bash run_Snakebite-GBS.sh  insilico
 ```
 
 ## Reporting
@@ -262,7 +263,7 @@ bash runGBSPipeline.sh  insilico
 The final report cna be created using the command. That is equivalent to running the whole pipeline.
 
 ```
-bash runGBSPipeline.sh  finalreport
+bash run_Snakebite-GBS.sh  finalreport
 ```
 
 The corresponding rule
