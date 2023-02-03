@@ -70,7 +70,7 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 ``` 
 # Create the column files
   ls FASTQ/RAW | awk -F'_R' '{ print $1 }'| sort | uniq > rawsample
-  awk -F'_S' '{ print $1 }' rawsample > sample_name
+  awk -F'_S[0-9]' '{ print $1 }' rawsample > sample_name
   awk -F'_L' '{ print "L"$2 }' rawsample > lane
 # Paste the proper file endings to the rawsamples
   sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
