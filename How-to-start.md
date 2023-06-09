@@ -93,9 +93,23 @@ Next, you would need to adjsut the server settings file with respect to your own
 Please remember to create required folders that are currently not created automatically, these are **working-dir** in the server-config and also the **tmp** folder from the pipeline configuration file.
 
 # The file sampleinfo.tsv
-Currently, the file `sampleinfo.tsv` is obligatory, but we are working on it to make it optional. The file is a tab-delimited file that contains on the sample name metainformation that will be used in the final report, e.g. to colour groups in PCA plots.
+The file `sampleinfo.tsv` is optional and can contain additional information for the samples, that are then used to colour the clustering and dimension reduction plots, based on the different groups.
 
-(Actually, currently the file is ignored and cannot be used, at somepoint it will be activated again - so NO NEED to create it at this point).
+The file needs to be tab-delimited and should contain the same sample names that are used on the samplesheet.tsv file in the first column. Further, it requires a header row, that stated "sample_name" in the first entry and then followed by other classification variables.
+
+One way to create the file e.g. from the samplesheet.tsv file, in case the classification variables are included in the sample names is like this
+
+```
+# Create the tmp files that contain the required information
+  sed '1d' samplesheet.tsv | cut -f2 | sort | uniq > samplenames
+  cut -d '_' -f1 samplenames > group
+# Combine the files
+  paste -d'\t' sample names groupå > sampleinfo.tmp
+# Add the header line
+  sed -i '1s/^/sample_name\tgroup\n/' sampleinfo.tsv
+# Remove the temporary files
+  rm samplenames group samplesheet.tmp
+```
 
 # Start the pipeline
 With all above parts completed, you are ready to fire the pipeline. Either, you can run it in one go by using the default target `rule all` like this:
