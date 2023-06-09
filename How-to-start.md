@@ -104,7 +104,7 @@ One way to create the file e.g. from the samplesheet.tsv file, in case the class
   sed '1d' samplesheet.tsv | cut -f2 | sort | uniq > samplenames
   cut -d '_' -f1 samplenames > group
 # Combine the files
-  paste -d'\t' sample names groupå > sampleinfo.tmp
+  paste -d'\t' samplenames group > sampleinfo.tmp
 # Add the header line
   sed -i '1s/^/sample_name\tgroup\n/' sampleinfo.tsv
 # Remove the temporary files
