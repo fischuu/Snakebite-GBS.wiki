@@ -108,7 +108,7 @@ One way to create the file e.g. from the samplesheet.tsv file, in case the class
 # Add the header line
   sed -i '1s/^/sample_name\tgroup\n/' sampleinfo.tsv
 # Remove the temporary files
-  rm samplenames group samplesheet.tmp
+  rm samplenames group sampleinfo.tmp
 ```
 
 # Start the pipeline
