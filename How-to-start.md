@@ -283,3 +283,11 @@ bash run_Snakebite-GBS.sh  finalreport
 The corresponding rule
 
 1.  R_finalReport
+
+## LiftOver
+
+It is also possible to perform a liftover of the mock references based VCf to an existing reference genome separately like this
+
+```
+bash run_Snakebite-GBS.sh  liftOver
+```
