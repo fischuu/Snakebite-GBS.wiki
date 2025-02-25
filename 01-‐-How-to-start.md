@@ -1,16 +1,29 @@
-# How to install the pipeline
-The easiest way to obtain the pipeline is to clone the github repository to your local drive
-
 # Requirements
-* Singularity installed (conda and local installations available under development)
+* Singularity installed (respective Docker or Apptainer)
+
+If only conda or local module systems are available, it is also possible to run the pipeline but in that case some more manual configuration is required. 
+
+# How to install the pipeline
+The easiest way to obtain the pipeline is to clone or pull the github repository to your local drive
+
 
 # Preparing a pipeline run
 
 This here is the recommended way to run the pipeline, certainly there are different ways to achieve the same
 
 1. Clone the pipeline locally
+
+It is recommended to keep all github repositories under one main folder in the home folder. In case you follow a different structure, please change into the folder to where you plan to clone the pipeline
+
 ```
+# Switch to the git folder in your home folder
 cd ~/git
+
+# Clone the pipeline via https
+git clone https://github.com/fischuu/Snakebite-GBS.git
+
+# If you have changed SSH Keys with GitHub, you can also clone via ssh
+# Clone the pipeline cia ssh
 git clone git@github.com:fischuu/Snakebite-GBS.git
 ```
 
