@@ -86,9 +86,15 @@ vim $PROJECTFOLDER/Snakebite-GBS_config.yaml
     * Lines 25+26: Indicate the targeted fragment size (without primers and adapters, but the plain genomic length you were aiming at)
     * Line 56: **IMPORTANT** Write here the "read length - 25" (e.g. if you have 2x150bp, write 125; if you have 2x75 write 50). 
 
-6. 
+## 6. Edit the server configuration
+Edit the server configuration `Snakebite-GBS_server-config.yaml`. Most of the resource allocations should be alriht, so in essence it is enough to adjust the header, default settings.
 
-6. Create the sample sheet
+    * Line 4: Adjust the billing account for your run (or remove, if your system does not need this)
+    * Line 9: Fix the folder to where (slurm) log and error file outputs will be written. Make sure this folder exists, not sure if this is created automatically, though.
+    * Line 11: Adjust the email that needs to be informed about failed runs
+
+
+## 7. Create the sample sheet
 You can find an example of a sample sheet in the pipeline folder (`samplesheet.tsv`), it contain the following columns
 
 |Column name|Description|
@@ -136,13 +142,8 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 
 Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
 
-# The server config
-Next, you would need to adjsut the server settings file with respect to your own server environment. The start script contains a way, how information from it can be access and used.
-
-Please remember to create required folders that are currently not created automatically, these are **working-dir** in the server-config and also the **tmp** folder from the pipeline configuration file.
-
-# The file sampleinfo.tsv
-The file `sampleinfo.tsv` is optional and can contain additional information for the samples, that are then used to colour the clustering and dimension reduction plots, based on the different groups.
+## 8. The file sampleinfo.tsv
+The file `sampleinfo.tsv` is optional and can contain additional information for the samples, that are then used to colour the clustering and dimension reduction plots, based on the different groups. If you decide using it, add the filename to the config-file.
 
 The file needs to be tab-delimited and should contain the same sample names that are used on the samplesheet.tsv file in the first column. Further, it requires a header row, that stated "sample_name" in the first entry and then followed by other classification variables.
 
@@ -167,7 +168,11 @@ With all above parts completed, you are ready to fire the pipeline. Either, you 
 bash run_Snakebite-GBS.sh
 ```
 
-(Maybe you want to first try a dry-run, by adding the option `-np` to the call like this: `bash run_Snakebite-GBS.sh -np`
+(Maybe you want to first try a dry-run, by adding the option `-np` to the call like this: 
+
+```
+bash run_Snakebite-GBS.sh -np
+```
 
 However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules
 
