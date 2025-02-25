@@ -11,7 +11,7 @@ The easiest way to obtain the pipeline is to clone or pull the github repository
 
 This here is the recommended way to run the pipeline, certainly there are different ways to achieve the same
 
-1. Clone the pipeline locally
+## 1. Clone the pipeline locally
 
 It is recommended to keep all github repositories under one main folder in the home folder. In case you follow a different structure, please change into the folder to where you plan to clone the pipeline. Afterwards, we set a environment variable that allows us the write the downstream steps more generic. 
 
