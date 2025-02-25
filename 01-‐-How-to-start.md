@@ -43,10 +43,14 @@ cp $PIPELINEFOLDER/*.sh  $PROJECTFOLDER
 cp $PIPELINEFOLDER/*.yaml  $PROJECTFOLDER
 ```
 
-4. Edit the start-stript and adjust the paths and files
-    * Make sure, snakemake version 7.* is available (in the example, snakemake is made available via module system`)
-    * Set the variables for `pipelineFolder` and `projectFolder` like defined above (please use full paths, and **not** relative paths!)
-    * Make sure that the tool `dot` is installed on your computer (don't worry about it, if it is not, you will receive an error...)
+4. Edit the start-stript run_Snakebite-GBS.sh and adjust the paths and files
+    * Lines 1+2: Set the variables for `pipelineFolder` and `projectFolder` like defined above (please use full paths, and **not** relative paths!)    
+    * Line 4: Make sure, Snakemake version 7.* is available (in the example, snakemake is made available via module system`)
+    * Lines 6-8: Adjust the folder to where temporary singularity/apptainer files will be written (or delete the lines, in case that is not required on your system)    
+    * Line 11: In case you want to regenerate the flowchart, uncomment these lines. Make sure, that 'dot' is installed on your system
+    * Line 18: Adjust the singularity paths to your system (remove non existing ones, add other required ones. In case you are unsure, just run the pipeline and look out for error messages that certain paths cannot be found, you can add these then here to the binding)
+
+
 
 5. Copy the Configuration file to the project folder and edit it
 ```
