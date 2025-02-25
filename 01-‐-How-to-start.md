@@ -13,27 +13,34 @@ This here is the recommended way to run the pipeline, certainly there are differ
 
 1. Clone the pipeline locally
 
-It is recommended to keep all github repositories under one main folder in the home folder. In case you follow a different structure, please change into the folder to where you plan to clone the pipeline
+It is recommended to keep all github repositories under one main folder in the home folder. In case you follow a different structure, please change into the folder to where you plan to clone the pipeline. Afterwards, we set a environment variable that allows us the write the downstream steps more generic. 
 
 ```
 # Switch to the git folder in your home folder
-cd ~/git
+cd /users/fischerd/git
 
 # Clone the pipeline via https
 git clone https://github.com/fischuu/Snakebite-GBS.git
 
 # If you have changed SSH Keys with GitHub, you can also clone via ssh
 # Clone the pipeline cia ssh
-git clone git@github.com:fischuu/Snakebite-GBS.git
+# git clone git@github.com:fischuu/Snakebite-GBS.git
+
+PIPELINEFOLDER="/users/fischerd/git/Snakebite-GBS"
 ```
 
-2. Create a project folder (where the raw data is located and to where the results will be written)
+2. Create a project folder (where the raw data will be located and to where the results will be written) and set an environment variable. Setting this is not required, but allows to write the steps further down here more generic)
 ```
 mkdir -p /projects/New_GBS_Project
+
+# For convenience, we set again a ENV variable, so that the code will be more generic
+PROJECTFOLDER="/projects/New_GBS_Project"
 ```
-3. Copy the file runGBSPipeline-example.sh into the project folder
+
+3. Copy the pipeline scripts and configurations files into the project folder
 ```
-cp ~/git/Pipeline-GBS/run_Snakebite-GBS.sh  /projects/New_GBS_Project/runSnakebite-GBS.sh
+cp ~/git/Pipeline-GBS/*.sh  /projects/New_GBS_Project/
+cp ~/git/Pipeline-GBS/*.yaml  /projects/New_GBS_Project/
 ```
 
 4. Edit the start-stript and adjust the paths and files
