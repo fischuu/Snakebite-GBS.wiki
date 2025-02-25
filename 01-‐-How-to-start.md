@@ -174,7 +174,9 @@ bash run_Snakebite-GBS.sh
 bash run_Snakebite-GBS.sh -np
 ```
 
-However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules
+However, you can also run the various modules one-by-one by using the corresponding target rule names. In detail, the different modules execute then the following rules.
+
+The suggestion is to run the pipeline module by module to trace errors easier. In the end, when all module were run, it is recommended to run the pipeline again to see if anything was forgotten. That way you make sure that the entire pipelines with all modules was executed.
 
 ## Preparations and Indexing
 
