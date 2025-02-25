@@ -59,42 +59,7 @@ cd $PROJECTFOLDER/References
 awk '{print toupper($0)}' YourReference.fa > YourReference_unmasked.fa
 ```
 
-## 4. Edit the start-script 
-Edit the start script `run_Snakebite-GBS.sh` and adjust the paths and files
-```
-vim $PROJECTFOLDER/run_Snakebite-GBS.sh
-```
-
-    * Lines 1+2: Set the variables for `pipelineFolder` and `projectFolder` like defined above (please use full paths, and **not** relative paths!)    
-    * Line 4: Make sure, Snakemake version 7.* is available (in the example, snakemake is made available via module system`)
-    * Lines 6-8: Adjust the folder to where temporary singularity/apptainer files will be written (or delete the lines, in case that is not required on your system)    
-    * Line 11: In case you want to regenerate the flowchart, uncomment these lines. Make sure, that 'dot' is installed on your system
-    * Line 18: Adjust the singularity paths to your system (remove non existing ones, add other required ones. In case you are unsure, just run the pipeline and look out for error messages that certain paths cannot be found, you can add these then here to the binding)
-
-## 5. Edit the configuration file 
-Edit the configuration file `Snakebite-GBS_config.yaml` in the project folder
-
-If you go with the default naming and folder scheme, you only need to adjust the files as described below. If you change something else, we assume that you know what you do and how to do it
-
-```
-vim $PROJECTFOLDER/Snakebite-GBS_config.yaml
-```
-    * Lines 6+7: Adjsut the paths, again do **not** use relative paths but absolute ones
-    * Line 13: Provide the path to the reference genome (if available, otherwise keep empty)
-    * Lines 16+17: Point to folders that can be used for temporary files 
-    * Lines 21+22: Indicate the used enzymes, respective their reference sequence
-    * Lines 25+26: Indicate the targeted fragment size (without primers and adapters, but the plain genomic length you were aiming at)
-    * Line 56: **IMPORTANT** Write here the "read length - 25" (e.g. if you have 2x150bp, write 125; if you have 2x75 write 50). 
-
-## 6. Edit the server configuration
-Edit the server configuration `Snakebite-GBS_server-config.yaml`. Most of the resource allocations should be alriht, so in essence it is enough to adjust the header, default settings.
-
-    * Line 4: Adjust the billing account for your run (or remove, if your system does not need this)
-    * Line 9: Fix the folder to where (slurm) log and error file outputs will be written. Make sure this folder exists, not sure if this is created automatically, though.
-    * Line 11: Adjust the email that needs to be informed about failed runs
-
-
-## 7. Create the sample sheet
+## 4. Create the sample sheet
 You can find an example of a sample sheet in the pipeline folder (`samplesheet.tsv`), it contain the following columns
 
 |Column name|Description|
@@ -141,6 +106,41 @@ Then, we proceed with the other columns in a similar way (here, we operate then 
 ```
 
 Then we still need to define some samples in the file `samplesheet.tsv` that should be used to build the mock reference, by setting the column `useForMock` to `YES` (mind the capitalisation!).
+
+## 5. Edit the start-script 
+Edit the start script `run_Snakebite-GBS.sh` and adjust the paths and files
+```
+vim $PROJECTFOLDER/run_Snakebite-GBS.sh
+```
+
+    * Lines 1+2: Set the variables for `pipelineFolder` and `projectFolder` like defined above (please use full paths, and **not** relative paths!)    
+    * Line 4: Make sure, Snakemake version 7.* is available (in the example, snakemake is made available via module system`)
+    * Lines 6-8: Adjust the folder to where temporary singularity/apptainer files will be written (or delete the lines, in case that is not required on your system)    
+    * Line 11: In case you want to regenerate the flowchart, uncomment these lines. Make sure, that 'dot' is installed on your system
+    * Line 18: Adjust the singularity paths to your system (remove non existing ones, add other required ones. In case you are unsure, just run the pipeline and look out for error messages that certain paths cannot be found, you can add these then here to the binding)
+
+## 6. Edit the configuration file 
+Edit the configuration file `Snakebite-GBS_config.yaml` in the project folder
+
+If you go with the default naming and folder scheme, you only need to adjust the files as described below. If you change something else, we assume that you know what you do and how to do it
+
+```
+vim $PROJECTFOLDER/Snakebite-GBS_config.yaml
+```
+    * Lines 6+7: Adjust the paths, again do **not** use relative paths but absolute ones
+    * Line 13: Provide the path to the reference genome (if available, otherwise keep empty)
+    * Lines 16+17: Point to folders that can be used for temporary files 
+    * Lines 21+22: Indicate the used enzymes, respective their reference sequence
+    * Lines 25+26: Indicate the targeted fragment size (without primers and adapters, but the plain genomic length you were aiming at)
+    * Line 56: **IMPORTANT** Write here the "read length - 25" (e.g. if you have 2x150bp, write 125; if you have 2x75 write 50). 
+
+## 7. Edit the server configuration
+Edit the server configuration `Snakebite-GBS_server-config.yaml`. Most of the resource allocations should be alriht, so in essence it is enough to adjust the header, default settings.
+
+    * Line 4: Adjust the billing account for your run (or remove, if your system does not need this)
+    * Line 9: Fix the folder to where (slurm) log and error file outputs will be written. Make sure this folder exists, not sure if this is created automatically, though.
+    * Line 11: Adjust the email that needs to be informed about failed runs
+
 
 ## 8. The file sampleinfo.tsv
 The file `sampleinfo.tsv` is optional and can contain additional information for the samples, that are then used to colour the clustering and dimension reduction plots, based on the different groups. If you decide using it, add the filename to the config-file.
