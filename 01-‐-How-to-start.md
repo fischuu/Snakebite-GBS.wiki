@@ -39,12 +39,12 @@ PROJECTFOLDER="/projects/New_GBS_Project"
 
 3. Copy the pipeline scripts and configurations files into the project folder
 ```
-cp ~/git/Pipeline-GBS/*.sh  /projects/New_GBS_Project/
-cp ~/git/Pipeline-GBS/*.yaml  /projects/New_GBS_Project/
+cp $PIPELINEFOLDER/*.sh  $PROJECTFOLDER
+cp $PIPELINEFOLDER/*.yaml  $PROJECTFOLDER
 ```
 
 4. Edit the start-stript and adjust the paths and files
-    * Make sure, snakemake is available (in the example, snakemake is installed to the conda environment `bioconda/3`)
+    * Make sure, snakemake version 7.* is available (in the example, snakemake is made available via module system`)
     * Set the variables for `pipelineFolder` and `projectFolder` like defined above (please use full paths, and **not** relative paths!)
     * Make sure that the tool `dot` is installed on your computer (don't worry about it, if it is not, you will receive an error...)
 
