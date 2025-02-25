@@ -29,7 +29,8 @@ git clone https://github.com/fischuu/Snakebite-GBS.git
 PIPELINEFOLDER="/users/fischerd/git/Snakebite-GBS"
 ```
 
-2. Create a project folder (where the raw data will be located and to where the results will be written) and set an environment variable. Setting this is not required, but allows to write the steps further down here more generic)
+## 2. Create a project folder
+Create a project folder (where the raw data will be located and to where the results will be written) and set an environment variable. Setting this is not required, but allows to write the steps further down here more generic)
 ```
 mkdir -p /projects/New_GBS_Project
 
@@ -37,13 +38,16 @@ mkdir -p /projects/New_GBS_Project
 PROJECTFOLDER="/projects/New_GBS_Project"
 ```
 
-3a. Copy the pipeline scripts and configurations files into the project folder
+
+## 3. Prepare pre-created files
+
+### 3a. Copy the pipeline scripts and configurations files into the project folder
 ```
 cp $PIPELINEFOLDER/*.sh  $PROJECTFOLDER
 cp $PIPELINEFOLDER/*.yaml  $PROJECTFOLDER
 ```
 
-3b. In case you have a reference genome available, copy it to the Project
+### 3b. In case you have a reference genome available, copy it to the Project
 ```
 mkdir -p $PROJECTFOLDER/References
 cp YourReference.fa $PROJECTFOLDER/References
@@ -55,7 +59,8 @@ cd $PROJECTFOLDER/References
 awk '{print toupper($0)}' YourReference.fa > YourReference_unmasked.fa
 ```
 
-4. Edit the start-stript `run_Snakebite-GBS.sh` and adjust the paths and files
+## 4. Edit the start-script 
+Edit the start script `run_Snakebite-GBS.sh` and adjust the paths and files
 ```
 vim $PROJECTFOLDER/run_Snakebite-GBS.sh
 ```
@@ -66,7 +71,8 @@ vim $PROJECTFOLDER/run_Snakebite-GBS.sh
     * Line 11: In case you want to regenerate the flowchart, uncomment these lines. Make sure, that 'dot' is installed on your system
     * Line 18: Adjust the singularity paths to your system (remove non existing ones, add other required ones. In case you are unsure, just run the pipeline and look out for error messages that certain paths cannot be found, you can add these then here to the binding)
 
-5. Edit the configuration file `Snakebite-GBS_config.yaml` in the project folder
+## 5. Edit the configuration file 
+Edit the configuration file `Snakebite-GBS_config.yaml` in the project folder
 
 If you go with the default naming and folder scheme, you only need to adjust the files as described below. If you change something else, we assume that you know what you do and how to do it
 
@@ -79,6 +85,8 @@ vim $PROJECTFOLDER/Snakebite-GBS_config.yaml
     * Lines 21+22: Indicate the used enzymes, respective their reference sequence
     * Lines 25+26: Indicate the targeted fragment size (without primers and adapters, but the plain genomic length you were aiming at)
     * Line 56: **IMPORTANT** Write here the "read length - 25" (e.g. if you have 2x150bp, write 125; if you have 2x75 write 50). 
+
+6. 
 
 6. Create the sample sheet
 You can find an example of a sample sheet in the pipeline folder (`samplesheet.tsv`), it contain the following columns
